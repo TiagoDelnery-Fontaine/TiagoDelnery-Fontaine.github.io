@@ -161,6 +161,11 @@ section[id], .dossier { scroll-margin-top: 72px; }
 .btn--red:hover, .btn--red:focus-visible { background: var(--paper); color: var(--ink); }
 .btn--ink { --b: var(--ink); --t: var(--paper); }
 .btn .arr { font-family: var(--body); font-weight: 800; }
+/* arrows drawn in CSS: phones turn the ↗ and ▶ characters into emojis */
+.out, .top-cv::after, .tri { display: inline-block; background: currentColor; }
+.out, .top-cv::after { width: .62em; height: .62em; clip-path: polygon(22% 0, 100% 0, 100% 78%, 80% 78%, 80% 34%, 14% 100%, 0 86%, 66% 20%, 22% 20%); }
+.top-cv::after { content: ""; margin-left: .35em; }
+.tri { width: .62em; height: .74em; margin-right: .4em; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 
 /* ---------- TOP BAR ---------- */
 .topbar {
@@ -344,7 +349,7 @@ section[id], .dossier { scroll-margin-top: 72px; }
   position: relative;
   justify-self: center;
   width: min(100%, 520px);
-  aspect-ratio: 1 / 1.08;
+  aspect-ratio: 1 / 1.3;
   max-width: 100%;
 }
 .shot {
@@ -353,7 +358,7 @@ section[id], .dossier { scroll-margin-top: 72px; }
   left: var(--x);
   top: var(--y);
   z-index: var(--z);
-  width: 62%;
+  width: 54%;
   display: block;
   background: var(--paper);
   padding: 8px 8px 0;
@@ -378,17 +383,18 @@ section[id], .dossier { scroll-margin-top: 72px; }
   letter-spacing: .03em;
   padding: .25rem .2rem .35rem;
 }
-/* four cards, back to front; each caption stays visible past the card above it */
-.shot.p0 { --x: 0%; --y: 0%; --r: -7deg; --z: 1; --sh: 10px 10px 0 var(--ink); }
-.shot.p1 { --x: 38%; --y: 6%; --r: 5deg; --z: 2; --sh: -10px 10px 0 var(--ink); }
-.shot.p2 { --x: 3%; --y: 45%; --r: -3deg; --z: 3; --sh: 10px 10px 0 var(--ink); }
-.shot.p3 { --x: 37%; --y: 56%; --r: 4deg; --z: 4; --sh: -12px 12px 0 var(--red-deep); }
+/* five cards, back to front; each caption stays visible past the card above it */
+.shot.p0 { --x: 0%; --y: 0%; --r: -5deg; --z: 1; --sh: 10px 10px 0 var(--ink); }
+.shot.p1 { --x: 45%; --y: 2%; --r: 4deg; --z: 2; --sh: -10px 10px 0 var(--ink); }
+.shot.p2 { --x: 0%; --y: 34%; --r: 3deg; --z: 3; --sh: 10px 10px 0 var(--ink); }
+.shot.p3 { --x: 46%; --y: 36.5%; --r: -3deg; --z: 4; --sh: -10px 10px 0 var(--ink); }
+.shot.p4 { --x: 20%; --y: 69%; --r: -2deg; --z: 5; --sh: 12px 12px 0 var(--red-deep); }
 .shot.p1 span, .shot.p3 span { text-align: right; }
 .shot.pop { animation: pop .6s cubic-bezier(.3, 0, .2, 1); }
 .shot.sink { animation: sink .6s cubic-bezier(.3, 0, .2, 1); }
 @keyframes pop { 0% { scale: 1; } 45% { scale: 1.14; } 100% { scale: 1; } }
 @keyframes sink { 0% { scale: 1; } 45% { scale: .86; } 100% { scale: 1; } }
-.shot:hover, .shot:focus-visible { --s: 1.05; z-index: 5; outline: none; background: var(--red); color: var(--paper); }
+.shot:hover, .shot:focus-visible { --s: 1.05; z-index: 6; outline: none; background: var(--red); color: var(--paper); }
 
 /* P5-style pause menu */
 .menu-band {
@@ -473,9 +479,16 @@ section[id], .dossier { scroll-margin-top: 72px; }
   clip-path: polygon(0 0, 100% 3%, 97% 100%, 2% 97%);
   transition: transform .16s ease;
 }
-.target:nth-child(2), .target:nth-child(4) { transform: rotate(1.5deg); }
-.target:nth-child(1), .target:nth-child(3) { transform: rotate(-1.2deg); }
-.target:hover, .target:focus-visible { transform: rotate(-3deg) scale(1.03); outline: none; }
+.target:nth-child(3), .target:nth-child(5) { transform: rotate(1.5deg); }
+.target:nth-child(2), .target:nth-child(4) { transform: rotate(-1.2deg); }
+/* the latest game takes the whole first row, poster on the left */
+.target--une { grid-column: 1 / -1; flex-direction: row; align-items: stretch; transform: rotate(-.5deg); clip-path: polygon(0 0, 100% 2%, 99% 100%, .6% 98%); }
+.target--une .logo { flex: 0 0 52%; }
+.target--une .body { justify-content: center; gap: .7rem; padding: 1.4rem 2.4rem 1.6rem 2rem; }
+.target--une .body h3 { font-size: clamp(2.4rem, 5vw, 4rem); }
+.target--une .body p { font-weight: 600; font-size: 1.1rem; max-width: 34ch; }
+.target--une:hover, .target--une:focus-visible { transform: rotate(-1deg) scale(1.015); }
+.target:not(.target--une):hover, .target:not(.target--une):focus-visible { transform: rotate(-3deg) scale(1.03); outline: none; }
 .target:focus-visible { outline: 3px solid var(--paper); outline-offset: -9px; }
 .target .logo { aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
 .target .logo img { width: 100%; height: 100%; object-fit: contain; }
@@ -789,6 +802,7 @@ section[id], .dossier { scroll-margin-top: 72px; }
 .class-card h5 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 1.6rem; text-transform: uppercase; }
 .class-card .kind { display: inline-block; margin: .2rem 0 .5rem; font-size: .82rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--red-text); }
 .class-card p { color: var(--paper-dim); }
+.class-card video { display: block; width: calc(100% + 2.2rem); max-width: none; margin: -1rem -1.1rem .9rem; aspect-ratio: 16 / 9; object-fit: cover; }
 
 /* process */
 .process { margin-top: clamp(26px, 4vw, 40px); }
@@ -826,7 +840,7 @@ section[id], .dossier { scroll-margin-top: 72px; }
 }
 .process h5 { margin: 0 0 10px; font-family: var(--display); font-weight: 400; font-size: 1.4rem; text-transform: uppercase; }
 .process figure.chart img { background: #000; }
-.process .credit { margin-top: 10px; font-size: .9rem; color: #4a4444; }
+.process .credit, .role-wrap .credit { margin-top: 10px; font-size: .9rem; color: #4a4444; }
 
 /* zoomable images + lightbox */
 img[data-zoom] { cursor: zoom-in; }
@@ -1355,7 +1369,7 @@ footer .tyt span { color: var(--red); }
   .card { max-width: calc(100% - 24px); transform: rotate(-1deg); box-shadow: 10px 10px 0 var(--paper); }
 }
 @media (max-width: 1000px) {
-  /* tablets and phones: the four polaroids sit in a 2x2 grid, so no caption hides under the next card */
+  /* tablets and phones: the latest game on top, the four others in a 2x2 grid, so no caption hides under the next card */
   .showcase {
     width: min(100%, 440px);
     aspect-ratio: auto;
@@ -1366,10 +1380,11 @@ footer .tyt span { color: var(--red); }
   }
   .shot { position: relative; left: auto; top: auto; width: auto; padding: 6px 6px 0; }
   .shot span, .shot.p1 span, .shot.p3 span { font-size: 1.05rem; text-align: left; }
-  .showcase .shot:nth-child(1) { --r: -3deg; --sh: 6px 6px 0 var(--ink); }
-  .showcase .shot:nth-child(2) { --r: 2.5deg; --sh: -6px 6px 0 var(--ink); }
-  .showcase .shot:nth-child(3) { --r: 2deg; --sh: 6px 6px 0 var(--ink); }
-  .showcase .shot:nth-child(4) { --r: -2.5deg; --sh: -6px 6px 0 var(--red-deep); }
+  .showcase .shot:nth-child(1) { grid-column: 1 / -1; --r: -1.5deg; --sh: 6px 6px 0 var(--red-deep); }
+  .showcase .shot:nth-child(2) { --r: -3deg; --sh: 6px 6px 0 var(--ink); }
+  .showcase .shot:nth-child(3) { --r: 2.5deg; --sh: -6px 6px 0 var(--ink); }
+  .showcase .shot:nth-child(4) { --r: 2deg; --sh: 6px 6px 0 var(--ink); }
+  .showcase .shot:nth-child(5) { --r: -2.5deg; --sh: -6px 6px 0 var(--ink); }
 }
 @media (max-width: 900px) and (min-width: 621px) {
   /* tablets: hobby cards go full width, photo on the left */
@@ -1388,6 +1403,9 @@ footer .tyt span { color: var(--red); }
 }
 @media (max-width: 620px) {
   .targets { grid-template-columns: minmax(0, 1fr); }
+  .target--une { flex-direction: column; clip-path: polygon(0 0, 100% 3%, 97% 100%, 2% 97%); }
+  .target--une .logo { flex: none; }
+  .target--une .body { padding: .9rem 1.1rem 1.4rem; gap: .4rem; }
   .classes { grid-template-columns: minmax(0, 1fr); }
   .menus { grid-template-columns: minmax(0, 1fr); max-width: 460px; }
   .rules li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
@@ -1454,7 +1472,7 @@ footer .tyt span { color: var(--red); }
       <a href="#confident">À propos</a>
       <a href="#contact">Contact</a>
     </nav>
-    <a class="top-cv" href="assets/CV_Tiago_Del_Nery-Fontaine_FR.pdf" data-href-en="assets/CV_Tiago_Del_Nery-Fontaine_EN.pdf" target="_blank" rel="noopener">CV ↗</a>
+    <a class="top-cv" href="assets/CV_Tiago_Del_Nery-Fontaine_FR.pdf" data-href-en="assets/CV_Tiago_Del_Nery-Fontaine_EN.pdf" target="_blank" rel="noopener">CV</a>
     <button class="lang" id="lang-toggle" type="button"><span>FR</span><span>EN</span></button>
     <a class="top-contact" href="#contact">Contact <span class="arr">▸</span></a>
   </div>
@@ -1474,7 +1492,7 @@ footer .tyt span { color: var(--red); }
       <div class="status">En recherche de <b>stage</b> !</div>
       <p class="status-when">Mai → août 2027, 2 à 4 mois</p>
       <div class="hero-actions">
-        <a class="btn" href="assets/CV_Tiago_Del_Nery-Fontaine_FR.pdf" data-href-en="assets/CV_Tiago_Del_Nery-Fontaine_EN.pdf" target="_blank" rel="noopener">Mon CV <span class="arr">↗</span></a>
+        <a class="btn" href="assets/CV_Tiago_Del_Nery-Fontaine_FR.pdf" data-href-en="assets/CV_Tiago_Del_Nery-Fontaine_EN.pdf" target="_blank" rel="noopener">Mon CV <span class="arr out"></span></a>
         <a class="btn btn--red" href="#contact">Me contacter <span class="arr">▸</span></a>
       </div>
       <dl class="facts-bar">
@@ -1486,6 +1504,7 @@ footer .tyt span { color: var(--red); }
       </dl>
     </div>
     <div class="showcase" aria-label="Aperçu des projets">
+      <a class="shot p4" href="#screeew-it"><img src="assets/screeew-affiche.jpg" alt="Affiche de Screeew it" style="object-position: 100% 50%"><span>Screeew it</span></a>
       <a class="shot p0" href="#push-push"><img src="assets/push-1.jpg" alt="Capture de Push Push"><span>Push Push</span></a>
       <a class="shot p1" href="#fatal-boing"><img src="assets/fatal-1.jpg" alt="Capture de Fatal Boing"><span>Fatal Boing !</span></a>
       <a class="shot p2" href="#amy"><img src="assets/amy-inventaire.jpg" alt="Capture d'Amy"><span>Amy</span></a>
@@ -1496,7 +1515,7 @@ footer .tyt span { color: var(--red); }
   <nav class="menu-band" aria-label="Sections">
     <div class="wrap">
       <ul class="menu">
-        <li><a href="#missions"><span class="big">Projets</span><span class="sub">4 jeux finis</span></a></li>
+        <li><a href="#missions"><span class="big">Projets</span><span class="sub">5 jeux finis</span></a></li>
         <li><a href="#competences"><span class="big">Compétences</span><span class="sub">Game design, outils, langues</span></a></li>
         <li><a href="#confident"><span class="big">À propos</span><span class="sub">Parcours et passions</span></a></li>
         <li><a href="#contact"><span class="big">Contact</span><span class="sub">Calling card et CV</span></a></li>
@@ -1513,10 +1532,19 @@ footer .tyt span { color: var(--red); }
         <span class="kick">Portfolio</span>
         <h2>Projets</h2>
       </div>
-      <p>Quatre projets réalisés en 2026 : un puzzle platformer, un party game à un bouton, un visual novel d'enquête et un petit jeu qui vit sur le bureau.</p>
+      <p>Cinq projets réalisés en 2026 : un brawler au pays des jouets, un puzzle platformer, un party game à un bouton, un visual novel d'enquête et un petit jeu qui vit sur le bureau.</p>
     </div>
 
     <div class="targets">
+      <a class="target target--une" href="#screeew-it">
+        <div class="logo"><img src="assets/screeew-logo.jpg" alt="Logo de Screeew it"></div>
+        <div class="body">
+          <span class="eyebrow">Brawler au pays des jouets</span>
+          <h3>Screeew it</h3>
+          <p>Dévisse tes ennemis, leur vis devient ton arme. Mon dernier projet et le plus abouti.</p>
+          <span class="go">Projet d'équipe, game design &amp; Visual Scripting&nbsp;▸</span>
+        </div>
+      </a>
       <a class="target" href="#push-push">
         <div class="logo"><img src="assets/push-logo.jpg" alt="Logo de Push Push"></div>
         <div class="body">
@@ -1551,15 +1579,101 @@ footer .tyt span { color: var(--red); }
       </a>
     </div>
 
+    <!-- SCREEEW IT -->
+    <article class="dossier" id="screeew-it">
+      <div class="dossier-head">
+        <div>
+          <span class="genre">Un brawler au pays des jouets</span>
+          <h3>Screeew it</h3>
+        </div>
+        <div class="links">
+          <a class="btn btn--red" href="https://www.youtube.com/watch?v=cRLUs3_mMSs" data-href-en="https://www.youtube.com/watch?v=Aj4HWIvsLwc" target="_blank" rel="noopener">Trailer <span class="arr">▸</span></a>
+        </div>
+      </div>
+      <div class="dossier-grid">
+        <div class="media">
+          <div class="screen" data-video="cRLUs3_mMSs" data-video-en="Aj4HWIvsLwc" data-video-label="Regarder le trailer"><span class="label">Gameplay</span><video class="loop" src="assets/screeew-gameplay.mp4" poster="assets/screeew-gameplay-poster.jpg" data-src-en="assets/screeew-gameplay-en.mp4" data-poster-en="assets/screeew-gameplay-en-poster.jpg" muted loop playsinline preload="none" aria-label="Extrait du trailer : on dévisse l'armure du robot, on le frappe avec sa propre vis puis on le visse jusqu'à l'élimination"></video></div>
+          <div class="dialog-wrap">
+            <span class="dialog-name">Core mechanic</span>
+            <div class="dialog">
+              <q>Dévisse-le et frappe avec sa vis !</q>
+              <p>Une gâchette visse, l'autre dévisse. Visser un ennemi lui fait des dégâts. Le dévisser lui arrache sa vis, qui devient l'arme du joueur : une vis longue porte plus loin et une vis épaisse frappe plus fort.</p>
+            </div>
+          </div>
+        </div>
+        <div class="facts">
+          <dl class="stats">
+            <dt>Rôle</dt><dd>Game Designer, Level Designer, game feel et Visual Scripting</dd>
+            <dt>Date</dt><dd>Octobre à décembre 2026</dd>
+            <dt>Équipe</dt><dd>5 game designers et 2 sound designers</dd>
+            <dt>Type</dt><dd>Projet étudiant, ISART Digital</dd>
+            <dt>Genre</dt><dd>Brawler 3D et plateforme</dd>
+            <dt>Durée</dt><dd>15 à 20 minutes</dd>
+            <dt>Moteur</dt><dd>Unity</dd>
+            <dt>Plateforme</dt><dd>PC (Windows)</dd>
+          </dl>
+          <p class="pitch">Dans Screeew it, on joue un jouet dont le remontoir ne tourne plus. Visseuse en main, il traverse sept univers de jouets, des châteaux en briques jusqu'à l'espace, pour trouver la Vis Monde et la revisser. Le défi de design : une seule idée, visser et dévisser, qui sert à la fois au combat et aux plateformes. C'est mon dernier projet et le plus abouti.</p>
+        </div>
+      </div>
+      <button class="more-btn" type="button" aria-expanded="false" aria-controls="screeew-it-more"><span class="more-lbl">Captures, règles, ennemis et mon rôle</span><span class="chev" aria-hidden="true">▾</span></button>
+      <div class="more" id="screeew-it-more" hidden>
+      <div class="role-wrap">
+        <div class="role-title"><h4>Captures</h4></div>
+        <figure class="gif-fig">
+          <video class="loop" src="assets/screeew-guimauves.mp4" poster="assets/screeew-guimauves-poster.jpg" muted loop playsinline preload="none" aria-label="Le joueur visse et un chemin de guimauves se monte au-dessus du parquet"></video>
+          <figcaption><b>Visser pour avancer.</b> Une seule vis à tourner et le chemin de guimauves se monte sous les yeux du joueur.</figcaption>
+        </figure>
+        <div class="thumbs" data-zoom-all>
+            <img src="assets/screeew-1.jpg" alt="Vue d'ensemble du monde des jouets de Screeew it" loading="lazy">
+            <img src="assets/screeew-2.jpg" alt="Combat à la vis géante contre une bande de PopCorns" loading="lazy">
+            <img src="assets/screeew-3.jpg" alt="Le chemin de guimauves" loading="lazy">
+            <img src="assets/screeew-4.jpg" alt="Le robot enragé entre deux murs de cartes à jouer" loading="lazy">
+            <img src="assets/screeew-5.jpg" alt="Le vaisseau entre les étoiles et les rochers" loading="lazy">
+            <img src="assets/screeew-6.jpg" alt="Le boss et sa vague de PopCorns" loading="lazy">
+          </div>
+      </div>
+      <div class="role-wrap">
+        <div class="role-title"><h4>Règles et contrôles</h4></div>
+        <ul class="rules">
+          <li><b>But</b>Atteindre la Vis Monde et la revisser.</li>
+          <li><b>Visser</b>Gâchette droite, sur les vis orange. L'ennemi prend des dégâts en continu.</li>
+          <li><b>Dévisser</b>Gâchette gauche, sur les vis bleues. La vis arrachée sert d'arme pendant cinq coups.</li>
+          <li><b>Replanter</b>Plantée sur une autre vis, la vis volée fait un coup critique.</li>
+          <li><b>Plateformes</b>La même action monte des chemins et fait tourner le décor.</li>
+        </ul>
+      </div>
+      <div class="role-wrap">
+        <div class="role-title"><h4>Les ennemis</h4></div>
+        <div class="classes classes--2">
+          <div class="class-card"><video class="loop" src="assets/screeew-popcorn.mp4" poster="assets/screeew-popcorn-poster.jpg" muted loop playsinline preload="none" aria-label="Le PopCorn au repos"></video><h5>PopCorn</h5><span class="kind">En bande</span><p>Il attaque en groupe. Selon la variante, il porte une armure ou une vis plus longue.</p></div>
+          <div class="class-card"><video class="loop" src="assets/screeew-robot.mp4" poster="assets/screeew-robot-poster.jpg" muted loop playsinline preload="none" aria-label="Le Robot au repos"></video><h5>Robot</h5><span class="kind">Gros marteau</span><p>Son coup de marteau s'annonce au sol avant de tomber. En armure, il ignore les coups tant que sa vis bleue est en place.</p></div>
+          <div class="class-card"><video class="loop" src="assets/screeew-boule.mp4" poster="assets/screeew-boule-poster.jpg" muted loop playsinline preload="none" aria-label="La Boule au repos"></video><h5>Boule</h5><span class="kind">Fonceuse</span><p>Elle vise puis charge. Si elle tape un mur, elle reste sonnée et sa vis sort.</p></div>
+          <div class="class-card"><video class="loop" src="assets/screeew-protecteur.mp4" poster="assets/screeew-protecteur-poster.jpg" muted loop playsinline preload="none" aria-label="Le Protecteur au repos"></video><h5>Protecteur</h5><span class="kind">Bouclier</span><p>Il protège ses alliés à distance. Le bouclier tombe quand il est éliminé, donc on le vise en premier.</p></div>
+        </div>
+      </div>
+      <div class="role-wrap">
+        <div class="role-title"><h4>Mon rôle</h4></div>
+        <ul class="skills-list">
+          <li><span><b>Mécaniques des vis</b>Game design et code du vissage et du dévissage. La vis arrachée change la portée et les dégâts selon sa taille, se replante et déclenche les critiques.</span></li>
+          <li><span><b>Combat &amp; ennemis</b>Mêlée avec aide à la visée, armures, versions enragées et variantes de PopCorn, de Robot et de Boule.</span></li>
+          <li><span><b>Level design</b>Premières zones où l'on apprend à jouer, puzzles de plateformes et passage en vaisseau.</span></li>
+          <li><span><b>Game feel</b>Hitstop, vibrations de la manette, visseuse aimantée par les vis, vis qui tourne et s'enfonce, message clair quand on se trompe de sens.</span></li>
+          <li><span><b>Visual Scripting</b>Ces systèmes sont montés en graphes sous Unity, avec les points de passage, le menu pause et l'optimisation.</span></li>
+        </ul>
+        <p class="credit">Équipe : Tiago Del Nery-Fontaine, Nils Cruse, Thomas Dassonville, Pénélope Maréchal et Léonard Tranchant. Sons et musiques : Flavie Krantz et Gabriel Tremolu.</p>
+      </div>
+      </div>
+    </article>
+
     <!-- PUSH PUSH -->
-    <article class="dossier" id="push-push">
+    <article class="dossier flip" id="push-push">
       <div class="dossier-head">
         <div>
           <span class="genre">Un puzzle platformer en 2,5D</span>
           <h3>Push Push</h3>
         </div>
         <div class="links">
-          <a class="btn btn--red" href="https://alexandrinfr.itch.io/push-push" target="_blank" rel="noopener">Télécharger sur itch.io <span class="arr">↗</span></a>
+          <a class="btn btn--red" href="https://alexandrinfr.itch.io/push-push" target="_blank" rel="noopener">Télécharger sur itch.io <span class="arr out"></span></a>
           <a class="btn btn--ink" href="https://www.youtube.com/watch?v=WdsLGsdeSPQ" target="_blank" rel="noopener">Trailer <span class="arr">▸</span></a>
           <a class="btn btn--ink" href="https://www.youtube.com/watch?v=9Av32mUv_PY" target="_blank" rel="noopener">Walkthrough <span class="arr">▸</span></a>
         </div>
@@ -1584,11 +1698,33 @@ footer .tyt span { color: var(--red); }
             <dt>Moteur</dt><dd>Unity</dd>
             <dt>Plateforme</dt><dd>PC (Windows)</dd>
           </dl>
-          <p class="pitch">Push Push est un puzzle platformer en 2,5D basé sur une mécanique d'alternance d'états : à chaque saut, les blocs du niveau basculent entre actif et inactif. Un mauvais saut face à un bloc désactivé, et il surgit sur l'axe Z pour t'écraser. Timing, anticipation et lecture de l'espace sont tes seuls outils, à travers plusieurs mondes aux ambiances différentes. Un projet qui m'a fait travailler le tuning des 3C, le rythme du level design et le pacing.</p>
+          <p class="pitch">Push Push est un puzzle platformer en 2,5D basé sur une mécanique d'alternance d'états : à chaque saut, les blocs du niveau basculent entre actif et inactif. Un mauvais saut face à un bloc désactivé et il surgit sur l'axe Z pour t'écraser. Timing, anticipation et lecture de l'espace sont tes seuls outils, à travers plusieurs mondes aux ambiances différentes. Un projet qui m'a fait travailler le tuning des 3C, le rythme du level design et le pacing.</p>
         </div>
       </div>
-      <button class="more-btn" type="button" aria-expanded="false" aria-controls="push-push-more"><span class="more-lbl">Level design, process et captures</span><span class="chev" aria-hidden="true">▾</span></button>
+      <button class="more-btn" type="button" aria-expanded="false" aria-controls="push-push-more"><span class="more-lbl">Captures, mon rôle, level design et process</span><span class="chev" aria-hidden="true">▾</span></button>
       <div class="more" id="push-push-more" hidden>
+      <div class="role-wrap">
+        <div class="role-title"><h4>Captures</h4></div>
+        <figure class="gif-fig">
+          <video class="loop" src="assets/push-switch.mp4" poster="assets/push-switch-poster.jpg" muted loop playsinline preload="none" aria-label="Extrait du trailer : le message Jump to switch platform présente la règle, chaque saut fait basculer les plateformes"></video>
+          <figcaption><b>Extrait du trailer.</b> La règle de base en une image : chaque saut fait basculer les plateformes.</figcaption>
+        </figure>
+        <div class="thumbs" data-zoom-all>
+            <img src="assets/push-1.jpg" alt="Niveau de Push Push en ville" loading="lazy">
+            <img src="assets/push-2.jpg" alt="Niveau de Push Push dans une forêt de champignons" loading="lazy">
+            <img src="assets/push-3.jpg" alt="Niveau violet de Push Push" loading="lazy">
+          </div>
+      </div>
+      <div class="role-wrap">
+        <div class="role-title"><h4>Mon rôle</h4></div>
+        <ul class="skills-list">
+          <li><span><b>Level design &amp; pacing</b>Blockouts, layouts de niveaux et courbe de difficulté. Des puzzles 2,5D qui font comprendre les systèmes de façon organique.</span></li>
+          <li><span><b>Contrôles &amp; 3C</b>Réglage fin du personnage, de la caméra, des courbes de saut et des masques de collision pour une réactivité et une précision maximales.</span></li>
+          <li><span><b>Game feel</b>Mouvements de caméra, retours d'impact et feedbacks visuels à l'activation des blocs pour donner du poids aux actions.</span></li>
+          <li><span><b>Narration environnementale</b>Des détails narratifs intégrés aux décors pour enrichir le monde et guider le joueur de façon implicite.</span></li>
+          <li><span><b>Prototypage</b>Analyse du gameplay voulu dans le LD, intégration sous Unity, puis ajustement du rythme grâce aux playtests.</span></li>
+        </ul>
+      </div>
       <div class="role-wrap ld">
         <div class="role-title"><h4>Level design</h4></div>
         <p class="process-intro">Mes niveaux des mondes 2 et 3, du croquis papier ou du blockout Unity jusqu'à la version finale. Cliquez sur une image pour l'agrandir.</p>
@@ -1644,35 +1780,13 @@ footer .tyt span { color: var(--red); }
         </div>
         <div class="ld-level">
           <h5>Monde 3, niveau 5</h5>
-          <p class="ld-note">Ce niveau très vertical travaille la distance de saut. On fait un petit saut puis un grand saut sans aller trop à droite, sinon on se fait éjecter. Le cœur du niveau est un escalier qu'on ne monte qu'en grands sauts : il faut viser directement la 3e marche, la blanche, et pas la 1re. De là, on vise le petit trou pour désactiver la plateforme blanche, on monte sur la noire puis on remonte sur la blanche. La fin reprend l'escalier : il faut sauter directement sur la 2e plateforme noire, sinon on ne peut pas atteindre la suivante.</p>
+          <p class="ld-note">Ce niveau très vertical travaille la distance de saut. On fait un petit saut puis un grand saut sans aller trop à droite, sinon on se fait éjecter. Le cœur du niveau est un escalier qu'on ne monte qu'en grands sauts : il faut viser directement la 3e marche (la blanche) et pas la 1re. De là, on vise le petit trou pour désactiver la plateforme blanche, on monte sur la noire puis on remonte sur la blanche. La fin reprend l'escalier : il faut sauter directement sur la 2e plateforme noire, sinon on ne peut pas atteindre la suivante.</p>
           <div class="ld-steps">
           <figure class="sketch"><span class="step-lbl">Croquis papier</span><img src="assets/ld-n5-croquis.jpg" alt="Croquis papier du niveau 5 du monde 3, un long saut" loading="lazy" data-zoom></figure>
           <figure class="ld-shot"><span class="step-lbl">Blockout Unity</span><img src="assets/ld-n5-blockout.jpg" alt="Blockout Unity du niveau 5 du monde 3" loading="lazy" data-zoom></figure>
           <figure class="ld-shot"><span class="step-lbl">Version finale</span><img src="assets/ld-n5-final.jpg" alt="Niveau 5 du monde 3 dans la version finale" loading="lazy" data-zoom></figure>
           </div>
         </div>
-      </div>
-      <div class="role-wrap">
-        <div class="role-title"><h4>Captures</h4></div>
-        <figure class="gif-fig">
-          <video class="loop" src="assets/push-switch.mp4" poster="assets/push-switch-poster.jpg" muted loop playsinline preload="none" aria-label="Extrait du trailer : le message Jump to switch platform présente la règle, chaque saut fait basculer les plateformes"></video>
-          <figcaption><b>Extrait du trailer.</b> La règle de base en une image : chaque saut fait basculer les plateformes.</figcaption>
-        </figure>
-        <div class="thumbs" data-zoom-all>
-            <img src="assets/push-1.jpg" alt="Niveau de Push Push en ville" loading="lazy">
-            <img src="assets/push-2.jpg" alt="Niveau de Push Push dans une forêt de champignons" loading="lazy">
-            <img src="assets/push-3.jpg" alt="Niveau violet de Push Push" loading="lazy">
-          </div>
-      </div>
-      <div class="role-wrap">
-        <div class="role-title"><h4>Mon rôle</h4></div>
-        <ul class="skills-list">
-          <li><span><b>Level design &amp; pacing</b>Blockouts, layouts de niveaux et courbe de difficulté. Des puzzles 2,5D qui font comprendre les systèmes de façon organique.</span></li>
-          <li><span><b>Contrôles &amp; 3C</b>Réglage fin du personnage, de la caméra, des courbes de saut et des masques de collision pour une réactivité et une précision maximales.</span></li>
-          <li><span><b>Game feel</b>Mouvements de caméra, retours d'impact et feedbacks visuels à l'activation des blocs pour donner du poids aux actions.</span></li>
-          <li><span><b>Narration environnementale</b>Des détails narratifs intégrés aux décors pour enrichir le monde et guider le joueur de façon implicite.</span></li>
-          <li><span><b>Prototypage</b>Analyse du gameplay voulu dans le LD, intégration sous Unity, puis ajustement du rythme grâce aux playtests.</span></li>
-        </ul>
       </div>
       <div class="process">
         <div class="role-title"><h4>Process</h4></div>
@@ -1708,14 +1822,14 @@ footer .tyt span { color: var(--red); }
     </article>
 
     <!-- FATAL BOING -->
-    <article class="dossier flip" id="fatal-boing">
+    <article class="dossier" id="fatal-boing">
       <div class="dossier-head">
         <div>
           <span class="genre">Un one button game multijoueur</span>
           <h3>Fatal Boing !</h3>
         </div>
         <div class="links">
-          <a class="btn btn--red" href="https://geasson.itch.io/fatal-boing" target="_blank" rel="noopener">Télécharger sur itch.io <span class="arr">↗</span></a>
+          <a class="btn btn--red" href="https://geasson.itch.io/fatal-boing" target="_blank" rel="noopener">Télécharger sur itch.io <span class="arr out"></span></a>
           <a class="btn btn--ink" href="https://www.youtube.com/watch?v=xbmsQiT5AwA" target="_blank" rel="noopener">Trailer <span class="arr">▸</span></a>
           <a class="btn btn--ink" href="https://www.youtube.com/watch?v=kj92bRlfAtI" target="_blank" rel="noopener">Walkthrough <span class="arr">▸</span></a>
         </div>
@@ -1796,14 +1910,14 @@ footer .tyt span { color: var(--red); }
     </article>
 
     <!-- AMY -->
-    <article class="dossier" id="amy">
+    <article class="dossier flip" id="amy">
       <div class="dossier-head">
         <div>
           <span class="genre">Un visual novel pour l'association e-Enfance</span>
           <h3>Amy</h3>
         </div>
         <div class="links">
-          <a class="btn btn--red" href="https://geasson.itch.io/amy" target="_blank" rel="noopener">Télécharger sur itch.io <span class="arr">↗</span></a>
+          <a class="btn btn--red" href="https://geasson.itch.io/amy" target="_blank" rel="noopener">Télécharger sur itch.io <span class="arr out"></span></a>
           <a class="btn btn--ink" href="https://www.youtube.com/watch?v=SM9Xz37IjlA" target="_blank" rel="noopener">Walkthrough <span class="arr">▸</span></a>
         </div>
       </div>
@@ -1814,7 +1928,7 @@ footer .tyt span { color: var(--red); }
             <span class="dialog-name">Core mechanic</span>
             <div class="dialog">
               <q>Collecte des preuves, puis fais-les parler.</q>
-              <p>Au fil de la semaine, chaque enquête te fait gagner ou non des preuves qui s'ajoutent à ton inventaire. Lors de la confrontation finale, tu choisis lesquelles présenter, et le dénouement dépend de ces choix.</p>
+              <p>Au fil de la semaine, chaque enquête te fait gagner ou non des preuves qui s'ajoutent à ton inventaire. Lors de la confrontation finale, tu choisis lesquelles présenter et le dénouement dépend de ces choix.</p>
             </div>
           </div>
         </div>
@@ -1873,14 +1987,14 @@ footer .tyt span { color: var(--red); }
     </article>
 
     <!-- LUMI'S JAR -->
-    <article class="dossier flip" id="lumis-jar">
+    <article class="dossier" id="lumis-jar">
       <div class="dossier-head">
         <div>
           <span class="genre">Un idle game qui vit sur le bureau</span>
           <h3>Lumi’s Jar</h3>
         </div>
         <div class="links">
-          <a class="btn btn--red" href="https://geasson.itch.io/lumis-jar" target="_blank" rel="noopener">Télécharger sur itch.io <span class="arr">↗</span></a>
+          <a class="btn btn--red" href="https://geasson.itch.io/lumis-jar" target="_blank" rel="noopener">Télécharger sur itch.io <span class="arr out"></span></a>
           <a class="btn btn--ink" href="https://www.youtube.com/watch?v=PTczFCP-DxY" data-href-en="https://www.youtube.com/watch?v=mQw6bCtCnkE" target="_blank" rel="noopener">Trailer <span class="arr">▸</span></a>
         </div>
       </div>
@@ -1905,7 +2019,7 @@ footer .tyt span { color: var(--red); }
             <dt>Moteur</dt><dd>Electron</dd>
             <dt>Plateforme</dt><dd>PC (Windows)</dd>
           </dl>
-          <p class="pitch">Lumi’s Jar est un idle game qui vit au-dessus de la barre des tâches : chaque frappe et chaque clic faits sur le PC font tomber une pièce dans le bocal de Lumi, une petite voyageuse tombée loin de chez elle. On encaisse, on débloque quinze contenants aux pouvoirs différents, on défend son butin contre les voleurs, et le prestige mène jusqu'au trou noir et à un choix final. Le défi de design : un jeu qui accompagne la journée sans jamais gêner.</p>
+          <p class="pitch">Lumi’s Jar est un idle game qui vit au-dessus de la barre des tâches : chaque frappe et chaque clic faits sur le PC font tomber une pièce dans le bocal de Lumi, une petite voyageuse tombée loin de chez elle. On encaisse, on débloque quinze contenants aux pouvoirs différents, on défend son butin contre les voleurs et le prestige mène jusqu'au trou noir et à un choix final. Le défi de design : un jeu qui accompagne la journée sans jamais gêner.</p>
         </div>
       </div>
 
@@ -1917,15 +2031,15 @@ footer .tyt span { color: var(--red); }
         <ul class="rules">
           <li><b>But</b>Remplir le bocal, encaisser, acheter de meilleurs contenants, puis faire du prestige jusqu'au trou noir, qui ouvre la fin du jeu.</li>
           <li><b>Encaisser</b>Maintenir le clic sur le contenant le vide dans le compteur. Glisser le secoue. Ce qui déborde roule sur la barre des tâches et disparaît si personne ne le rattrape.</li>
-          <li><b>Attraper</b>Le rubis ailé à la souris, la météorite à fracasser contre un bord de l'écran, les pigeons voleurs à taper avant qu'ils n'emportent le butin, et les fourmis à écraser avant qu'elles n'emportent le bocal tout entier.</li>
-          <li><b>Lumi</b>Elle ramasse les pièces tombées, réagit à chaque événement (elle patine sur la neige, s'accroche au bocal quand on le lui vole), dit bonjour le matin, fait la sieste quand on ne tape plus, et s'assoit sur le bocal si on l'y pose.</li>
+          <li><b>Attraper</b>Le rubis ailé à la souris, la météorite à fracasser contre un bord de l'écran, les pigeons voleurs à taper avant qu'ils n'emportent le butin et les fourmis à écraser avant qu'elles n'emportent le bocal tout entier.</li>
+          <li><b>Lumi</b>Elle ramasse les pièces tombées, réagit à chaque événement (elle patine sur la neige, s'accroche au bocal quand on le lui vole), dit bonjour le matin, fait la sieste quand on ne tape plus et s'assoit sur le bocal si on l'y pose.</li>
         </ul>
       </div>
       <div class="role-wrap">
         <div class="role-title"><h4>Les systèmes</h4></div>
         <div class="classes classes--2">
           <div class="class-card"><h5>Contenants</h5><span class="kind">15 paliers</span><p>Chacun a son pouvoir : le chaudron transmute, le mimic dévore l'or, le Graal encaisse seul, le nid de dragon crache du feu.</p></div>
-          <div class="class-card"><h5>Prestige &amp; fin</h5><span class="kind">4 couronnes</span><p>On fond le trésor pour monter de palier : bronze, argent, or, puis la couronne cosmique, et chaque palier fait tomber plus de pièces à chaque frappe. Jusqu'au trou noir et au choix final : libérer Lumi ou rester avec elle.</p></div>
+          <div class="class-card"><h5>Prestige &amp; fin</h5><span class="kind">4 couronnes</span><p>On fond le trésor pour monter de palier : bronze, argent, or, puis la couronne cosmique et chaque palier fait tomber plus de pièces à chaque frappe. Jusqu'au trou noir et au choix final : libérer Lumi ou rester avec elle.</p></div>
         </div>
       </div>
       <div class="role-wrap">
@@ -1936,7 +2050,7 @@ footer .tyt span { color: var(--red); }
             <img src="assets/lumi-seisme.jpg" data-src-en="assets/lumi-seisme-en.jpg" alt="Un séisme fait sauter les pièces hors du seau" loading="lazy">
             <img src="assets/lumi-dragon.jpg" data-src-en="assets/lumi-dragon-en.jpg" alt="Le nid de dragon crache du feu et change les pièces en or" loading="lazy">
             <img src="assets/lumi-marchand.jpg" data-src-en="assets/lumi-marchand-en.jpg" alt="Le marchand ambulant ouvre sa boutique à côté du coffre mimic" loading="lazy">
-            <img src="assets/lumi-prestige.jpg" data-src-en="assets/lumi-prestige-en.jpg" alt="Le prestige or : une couronne, et plus de pièces à chaque frappe" loading="lazy">
+            <img src="assets/lumi-prestige.jpg" data-src-en="assets/lumi-prestige-en.jpg" alt="Le prestige or : une couronne et plus de pièces à chaque frappe" loading="lazy">
           </div>
       </div>
       <div class="role-wrap">
@@ -1961,7 +2075,7 @@ footer .tyt span { color: var(--red); }
         <ul class="skills-list">
           <li><span><b>Concept &amp; game design</b>Un jeu qui accompagne sans gêner : la boucle se nourrit de ce qu'on fait déjà sur le PC.</span></li>
           <li><span><b>Économie &amp; progression</b>Prix, paliers et prestige réglés avec un modèle qui simule le temps de jeu jusqu'à la fin, pour qu'il y ait toujours un prochain objectif en vue.</span></li>
-          <li><span><b>Personnage &amp; narration</b>Lumi, ses répliques selon la situation, son tuto glissé dans ses bulles, et une fin à choix.</span></li>
+          <li><span><b>Personnage &amp; narration</b>Lumi, ses répliques selon la situation, son tuto glissé dans ses bulles et une fin à choix.</span></li>
           <li><span><b>Game feel</b>Physique des pièces, secousses, aura de flammes quand on tape vite, retours sonores.</span></li>
           <li><span><b>Production</b>Version Windows installable en français et en anglais, trailer filmé dans le vrai jeu et calé sur la musique.</span></li>
         </ul>
@@ -2104,7 +2218,7 @@ footer .tyt span { color: var(--red); }
       </aside>
 
       <div class="bio">
-        <p class="intro">Étudiant en Game Design à ISART Digital après une première année de licence d'informatique à Sorbonne Université. Je me spécialise en <b>Level Design</b>, <b>System Design</b> et <b>Game Feel</b> avec une attention particulière à la lisibilité, au confort de jeu et à la précision des contrôles. En octobre 2026 j'ai été bénévole sur le stand Windblown de Motion Twin à la Paris Games Week puis j'ai remis au studio mes notes de playtest. En ce moment je travaille en équipe sur <b>Screeew It !</b>, un brawler où l'on visse et dévisse les vis des ennemis. J'y fais le game design, le level design, le game feel et la programmation en Visual Scripting.</p>
+        <p class="intro">Étudiant en Game Design à ISART Digital après une première année de licence d'informatique à Sorbonne Université. Je me spécialise en <b>Level Design</b>, <b>System Design</b> et <b>Game Feel</b> avec une attention particulière à la lisibilité, au confort de jeu et à la précision des contrôles. En octobre 2026 j'ai été bénévole sur le stand Windblown de Motion Twin à la Paris Games Week puis j'ai remis au studio mes notes de playtest. Mon dernier projet en équipe est <b>Screeew it</b>, un brawler où l'on visse et dévisse les vis des ennemis. J'y ai fait du game design, du level design, du game feel et de la programmation en Visual Scripting.</p>
         <div class="path" aria-label="Parcours">
           <span class="step">Sorbonne Université<small>L1 informatique</small></span>
           <span class="arrow" aria-hidden="true">▸</span>
@@ -2166,17 +2280,17 @@ footer .tyt span { color: var(--red); }
         <div class="channel">
           <span class="k"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></span>
           <a class="v" href="https://www.linkedin.com/in/tiago-del-nery-fontaine" target="_blank" rel="noopener">Tiago Del Nery-Fontaine</a>
-          <span class="arr" aria-hidden="true">↗</span>
+          <span class="arr out" aria-hidden="true"></span>
         </div>
         <div class="channel">
           <span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 11v4M6 13h4M15.5 12.5h.01M18 14.5h.01"/></svg><span>Jeux</span></span>
           <a class="v" href="https://geasson.itch.io/" target="_blank" rel="noopener">geasson.itch.io</a>
-          <span class="arr" aria-hidden="true">↗</span>
+          <span class="arr out" aria-hidden="true"></span>
         </div>
         <div class="channel">
           <span class="k"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></svg><span>CV</span></span>
           <a class="v" href="assets/CV_Tiago_Del_Nery-Fontaine_FR.pdf" data-href-en="assets/CV_Tiago_Del_Nery-Fontaine_EN.pdf" target="_blank" rel="noopener">Voir mon CV (PDF)</a>
-          <span class="arr" aria-hidden="true">↗</span>
+          <span class="arr out" aria-hidden="true"></span>
         </div>
       </div>
       <p class="sign"><b>Tiago Del Nery-Fontaine</b></p>
@@ -2198,7 +2312,44 @@ footer .tyt span { color: var(--red); }
   </div>
 </footer>
 
-<script type="application/json" id="i18n-en">{
+<script type="application/json" id="i18n-en">
+{
+"Brawler au pays des jouets": "Brawler in a world of toys",
+"Screeew it": "Screeew it",
+"Dévisse tes ennemis, leur vis devient ton arme. Mon dernier projet et le plus abouti.": "Unscrew your enemies and their screw becomes your weapon. My latest and most accomplished project.",
+"Projet d'équipe, game design & Visual Scripting ▸": "Team project, game design &amp; Visual Scripting&nbsp;▸",
+"Affiche de Screeew it": "Screeew it poster",
+"Boule": "Ball",
+"Protecteur": "Protector",
+"Robot": "Robot",
+"PopCorn": "PopCorn",
+"Vue d'ensemble du monde des jouets de Screeew it": "Overview of the toy world in Screeew it",
+"Combat à la vis géante contre une bande de PopCorns": "Fighting a pack of PopCorns with a giant screw",
+"Le chemin de guimauves": "The marshmallow path",
+"Le robot enragé entre deux murs de cartes à jouer": "The enraged robot between two walls of playing cards",
+"Le vaisseau entre les étoiles et les rochers": "The spaceship between stars and rocks",
+"Le boss et sa vague de PopCorns": "The boss and its wave of PopCorns",
+"En bande": "In packs",
+"Il attaque en groupe. Selon la variante, il porte une armure ou une vis plus longue.": "Attacks in groups. Depending on the variant, it wears armor or carries a longer screw.",
+"Gros marteau": "Big hammer",
+"Son coup de marteau s'annonce au sol avant de tomber. En armure, il ignore les coups tant que sa vis bleue est en place.": "Its hammer blow shows on the ground before it lands. In armor, it shrugs off hits until its blue screw comes out.",
+"Fonceuse": "Charger",
+"Elle vise puis charge. Si elle tape un mur, elle reste sonnée et sa vis sort.": "It aims, then charges. If it hits a wall, it is stunned and its screw pops out.",
+"Bouclier": "Shield",
+"Il protège ses alliés à distance. Le bouclier tombe quand il est éliminé, donc on le vise en premier.": "Protects its allies from afar. The shield drops when it is taken out, so it is the first target.",
+"Combat & ennemisMêlée avec aide à la visée, armures, versions enragées et variantes de PopCorn, de Robot et de Boule.": "<b>Combat &amp; enemies<\/b>Melee with aim assist, armor, enraged versions and variants of the PopCorn, the Robot and the Ball.",
+"Level designPremières zones où l'on apprend à jouer, puzzles de plateformes et passage en vaisseau.": "<b>Level design<\/b>Early zones that teach the player, platforming puzzles and the spaceship section.",
+"Game feelHitstop, vibrations de la manette, visseuse aimantée par les vis, vis qui tourne et s'enfonce, message clair quand on se trompe de sens.": "<b>Game feel<\/b>Hitstop, controller rumble, a screwdriver that snaps to screws, screws that spin and sink in, clear feedback when you turn the wrong way.",
+"Visual ScriptingCes systèmes sont montés en graphes sous Unity, avec les points de passage, le menu pause et l'optimisation.": "<b>Visual Scripting<\/b>These systems are built as graphs in Unity, along with checkpoints, the pause menu and optimization.",
+"Extrait du trailer : on dévisse l'armure du robot, on le frappe avec sa propre vis puis on le visse jusqu'à l'élimination": "Trailer clip: the player unscrews the robot's armor, hits it with its own screw, then screws it until it is taken out",
+"Un brawler au pays des jouets": "A brawler in a world of toys",
+"Dévisse-le et frappe avec sa vis !": "Unscrew it, then hit with its screw!",
+"Octobre à décembre 2026": "October to December 2026",
+"Brawler 3D et plateforme": "3D brawler and platformer",
+"15 à 20 minutes": "15 to 20 minutes",
+"Dans Screeew it, on joue un jouet dont le remontoir ne tourne plus. Visseuse en main, il traverse sept univers de jouets, des châteaux en briques jusqu'à l'espace, pour trouver la Vis Monde et la revisser. Le défi de design : une seule idée, visser et dévisser, qui sert à la fois au combat et aux plateformes. C'est mon dernier projet et le plus abouti.": "In Screeew it, you play a toy whose wind-up key no longer turns. Screwdriver in hand, it crosses seven toy worlds, from brick castles to outer space, to find the World Screw and tighten it. The design challenge: a single idea, screwing and unscrewing, that drives both combat and platforming. It is my latest and most accomplished project.",
+"Les ennemis": "Enemies",
+"Durée": "Length",
 "Tiago Del Nery-Fontaine": "Tiago Del Nery-Fontaine",
 "Game Designer, en recherche de stage": "Game Designer, looking for an internship",
 "Projets": "Projects",
@@ -2206,7 +2357,6 @@ footer .tyt span { color: var(--red); }
 "Compétences": "Skills",
 "À propos": "About",
 "Contact": "Contact",
-"CV ↗": "CV ↗",
 "Game Designer / Level Designer": "Game Designer / Level Designer",
 "Étudiant en 2ᵉ année de Game Design à ISART Digital (Paris), axé sur la création de prototypes jouables, le level design et le system design.": "Second-year Game Design student at <strong>ISART Digital<\/strong> (Paris), focused on building playable prototypes, level design and system design.",
 "En recherche de stage !": "Looking for an <b>internship<\/b>!",
@@ -2215,7 +2365,6 @@ footer .tyt span { color: var(--red); }
 "Stage": "Internship",
 "Jeux": "Games",
 "De mai à août 2027, 2 à 4 mois à temps plein": "May to August 2027, 2 to 4 months full time",
-"Mon CV ↗": "My CV <span class=\"arr\">↗<\/span>",
 "Me contacter ▸": "Contact me <span class=\"arr\">▸<\/span>",
 "Contact ▸": "Contact <span class=\"arr\">▸<\/span>",
 "Formation": "Education",
@@ -2226,19 +2375,19 @@ footer .tyt span { color: var(--red); }
 "Outils": "Tools",
 "Unity, Visual Scripting, Python, Excel, Git, Figma": "Unity, Visual Scripting, Python, Excel, Git, Figma",
 "Langues": "Languages",
-"Français natif, anglais C1, portugais C1, espagnol B1, japonais A2": "French (native), English C1, Portuguese C1, Spanish B1, Japanese A2",
+"Français natif, anglais C1, portugais C1, espagnol B1, japonais A2": "French native, English C1, Portuguese C1, Spanish B1, Japanese A2",
 "Push Push": "Push Push",
 "Fatal Boing !": "Fatal Boing!",
 "Amy": "Amy",
 "Lumi’s Jar": "Lumi’s Jar",
-"4 jeux finis": "4 finished games",
+"5 jeux finis": "5 finished games",
 "Game design, outils, langues": "Game design, tools, languages",
 "Parcours et passions": "Background and interests",
 "Portfolio": "Portfolio",
 "Savoir-faire": "Know-how",
 "Qui je suis": "Who I am",
 "Calling card et CV": "Calling card &amp; CV",
-"Quatre projets réalisés en 2026 : un puzzle platformer, un party game à un bouton, un visual novel d'enquête et un petit jeu qui vit sur le bureau.": "Four projects made in 2026: a puzzle platformer, a one-button party game, an investigation visual novel and a tiny game that lives on your desktop.",
+"Cinq projets réalisés en 2026 : un brawler au pays des jouets, un puzzle platformer, un party game à un bouton, un visual novel d'enquête et un petit jeu qui vit sur le bureau.": "Five projects made in 2026: a brawler in a world of toys, a puzzle platformer, a one-button party game, an investigation visual novel and a tiny game that lives on your desktop.",
 "Puzzle platformer 2,5D": "2.5D puzzle platformer",
 "Projet d'équipe, level design & 3C ▸": "Team project, level design &amp; 3C&nbsp;▸",
 "Party game à un bouton": "One-button party game",
@@ -2265,7 +2414,7 @@ footer .tyt span { color: var(--red); }
 "Unity": "Unity",
 "Plateforme": "Platform",
 "PC": "PC",
-"Push Push est un puzzle platformer en 2,5D basé sur une mécanique d'alternance d'états : à chaque saut, les blocs du niveau basculent entre actif et inactif. Un mauvais saut face à un bloc désactivé, et il surgit sur l'axe Z pour t'écraser. Timing, anticipation et lecture de l'espace sont tes seuls outils, à travers plusieurs mondes aux ambiances différentes. Un projet qui m'a fait travailler le tuning des 3C, le rythme du level design et le pacing.": "Push Push is a 2.5D puzzle platformer built on a state-switching mechanic: every jump toggles the level's blocks between active and inactive. One wrong jump in front of a disabled block and it shoots out along the Z axis to crush you. Timing, anticipation and reading the space are your only tools, across several worlds with their own moods. This project trained me in 3C tuning, level design rhythm and pacing.",
+"Push Push est un puzzle platformer en 2,5D basé sur une mécanique d'alternance d'états : à chaque saut, les blocs du niveau basculent entre actif et inactif. Un mauvais saut face à un bloc désactivé et il surgit sur l'axe Z pour t'écraser. Timing, anticipation et lecture de l'espace sont tes seuls outils, à travers plusieurs mondes aux ambiances différentes. Un projet qui m'a fait travailler le tuning des 3C, le rythme du level design et le pacing.": "Push Push is a 2.5D puzzle platformer built on a state-switching mechanic: every jump toggles the level's blocks between active and inactive. One wrong jump in front of a disabled block and it shoots out along the Z axis to crush you. Timing, anticipation and reading the space are your only tools, across several worlds with their own moods. This project trained me in 3C tuning, level design rhythm and pacing.",
 "Level design": "Level design",
 "Mes niveaux des mondes 2 et 3, du croquis papier ou du blockout Unity jusqu'à la version finale. Cliquez sur une image pour l'agrandir.": "My levels from worlds 2 and 3, from paper sketch or Unity blockout to the final version. Click an image to enlarge it.",
 "Monde 2, niveau 1": "World 2, level 1",
@@ -2286,7 +2435,7 @@ footer .tyt span { color: var(--red); }
 "Nouvelle règle : sauter avec un bloc derrière soi éjecte le joueur. Il faut se laisser tomber sur le petit rebord pour sauter sans bloc dans le dos. La suite reprend le motif du niveau 3 du monde 2 (monter sur le bloc puis sauter) : les mondes réutilisent les motifs des mondes précédents.": "New rule: jumping with a block behind you ejects the player. You have to drop onto the small ledge so you can jump with no block at your back. The rest reuses the pattern from world 2, level 3 (climb onto the block, then jump): each world brings back patterns from the previous ones.",
 "Premier niveau en U : le joueur part vers la gauche, monte puis revient vers la droite. Le thème est la synchronisation de deux plateformes superposées sur lesquelles il faut sauter au bon moment. J'ai modifié le blockout de départ pour placer le piège de l'escalier et, tout en haut, le piège de synchronisation avec la plateforme noire. Il n'y a pas de vide : une erreur fait recommencer le passage, pas mourir.": "First U-shaped level: the player heads left, climbs, then comes back to the right. The theme is syncing two stacked platforms that you have to jump on at the right moment. I changed the original blockout to fit the staircase trap and, at the very top, the sync trap with the black platform. There is no pit: a mistake means retrying the section, not dying.",
 "L'idée de départ était de faire entrer le joueur dans les plateformes avec deux carrés emboîtés. Je les ai en partie défaits parce que sinon le niveau était impossible et pas amusant. Le joueur revient d'abord en arrière pour désactiver la plateforme blanche, puis il entre dans le cube blanc et dans le cube noir. Il remonte ensuite sur le cube blanc et rejoint la fin.": "The starting idea was to make the player go inside the platforms, with two interlocking squares. I partly broke them apart because otherwise the level was impossible and not fun. The player first goes back to switch off the white platform, then enters the white cube and the black cube. They then climb back onto the white cube and reach the end.",
-"Ce niveau très vertical travaille la distance de saut. On fait un petit saut puis un grand saut sans aller trop à droite, sinon on se fait éjecter. Le cœur du niveau est un escalier qu'on ne monte qu'en grands sauts : il faut viser directement la 3e marche, la blanche, et pas la 1re. De là, on vise le petit trou pour désactiver la plateforme blanche, on monte sur la noire puis on remonte sur la blanche. La fin reprend l'escalier : il faut sauter directement sur la 2e plateforme noire, sinon on ne peut pas atteindre la suivante.": "A very vertical level built around jump distance. You make a small jump, then a long jump without going too far right, or you get ejected. The core of the level is a staircase you can only climb with long jumps: you have to aim straight for the third step, the white one, not the first. From there you aim for the small gap to switch off the white platform, climb onto the black one, then back onto the white one. The ending reuses the staircase: you have to jump straight onto the second black platform, or you can't reach the next one.",
+"Ce niveau très vertical travaille la distance de saut. On fait un petit saut puis un grand saut sans aller trop à droite, sinon on se fait éjecter. Le cœur du niveau est un escalier qu'on ne monte qu'en grands sauts : il faut viser directement la 3e marche (la blanche) et pas la 1re. De là, on vise le petit trou pour désactiver la plateforme blanche, on monte sur la noire puis on remonte sur la blanche. La fin reprend l'escalier : il faut sauter directement sur la 2e plateforme noire, sinon on ne peut pas atteindre la suivante.": "A very vertical level built around jump distance. You make a small jump, then a long jump without going too far right, or you get ejected. The core of the level is a staircase you can only climb with long jumps: you have to aim straight for the third step, the white one, not the first. From there you aim for the small gap to switch off the white platform, climb onto the black one, then back onto the white one. The ending reuses the staircase: you have to jump straight onto the second black platform, or you can't reach the next one.",
 "Captures": "Screenshots",
 "Extrait du trailer. La règle de base en une image : chaque saut fait basculer les plateformes.": "<b>From the trailer.<\/b> The core rule in one shot: every jump flips the platforms.",
 "Mon rôle": "My role",
@@ -2355,9 +2504,8 @@ footer .tyt span { color: var(--red); }
 "UI & menusInterface et menus de sélection pour une navigation fluide, propre aux party games.": "<b>UI &amp; menus<\/b>Interface and selection menus for the smooth navigation party games need.",
 "Sound designRetours sonores qui renforcent le feedback des impacts et la lisibilité des actions.": "<b>Sound design<\/b>Audio cues that reinforce impact feedback and make actions easier to read.",
 "Un visual novel pour l'association e-Enfance": "A visual novel for the e-Enfance charity",
-"Télécharger sur itch.io ↗": "Download on itch.io <span class=\"arr\">↗<\/span>",
 "Collecte des preuves, puis fais-les parler.": "Gather evidence, then make it speak.",
-"Au fil de la semaine, chaque enquête te fait gagner ou non des preuves qui s'ajoutent à ton inventaire. Lors de la confrontation finale, tu choisis lesquelles présenter, et le dénouement dépend de ces choix.": "Over the week, each investigation may or may not earn you evidence for your inventory. In the final confrontation, you choose which pieces to present, and the outcome depends on those choices.",
+"Au fil de la semaine, chaque enquête te fait gagner ou non des preuves qui s'ajoutent à ton inventaire. Lors de la confrontation finale, tu choisis lesquelles présenter et le dénouement dépend de ces choix.": "Over the week, each investigation may or may not earn you evidence for your inventory. In the final confrontation, you choose which pieces to present, and the outcome depends on those choices.",
 "Narrative Designer et Game Designer": "Narrative Designer and Game Designer",
 "Juin 2026": "June 2026",
 "6 au départ (GD / ND, GA et GP), terminé en solo": "6 at the start (GD / ND, GA and GP), finished solo",
@@ -2403,7 +2551,7 @@ footer .tyt span { color: var(--red); }
 "Il joue pendant que tu bosses": "It plays while you work",
 "Aucune fenêtre à surveiller : le bocal se pose sur ta barre des tâches et se remplit pendant que tu écris, codes ou discutes.": "No window to babysit: the jar sits on your taskbar and fills up while you write, code or chat.",
 "Tape vite, ça flambe": "Type fast, catch fire",
-"Enchaîne les frappes : Lumi s'entoure de flammes, et 60 touches en 10 secondes lancent la frénésie, où tout vaut double.": "Keep the keystrokes coming: Lumi bursts into flames, and 60 keys in 10 seconds set off a frenzy where everything is worth double.",
+"Enchaîne les frappes : Lumi s'entoure de flammes et 60 touches en 10 secondes lancent la frénésie, où tout vaut double.": "Keep the keystrokes coming: Lumi bursts into flames, and 60 keys in 10 seconds set off a frenzy where everything is worth double.",
 "15 contenants à débloquer": "15 containers to unlock",
 "Le chaudron fait monter le cuivre jusqu'à l'or, le mimic croque ton or, le cristal fait grimper ce que tu laisses dedans, le dragon crache du feu.": "The cauldron turns copper all the way into gold, the mimic munches your gold, the crystal jar grows what you leave inside, the dragon breathes fire.",
 "Défends ton butin": "Defend your loot",
@@ -2426,25 +2574,23 @@ footer .tyt span { color: var(--red); }
 "Contenants. Chacun annonce son pouvoir en une phrase. On l'achète, ou on revient à un ancien d'un clic.": "<b>Containers.<\/b> Each one states its power in a single sentence. Buy it, or switch back to an older one in one click.",
 "Garde-robe. La couleur du cadre donne la rareté de la tenue. Celles qu'on n'a pas encore trouvées restent en silhouette.": "<b>Wardrobe.<\/b> The frame color shows the outfit's rarity. The ones you haven't found yet stay as silhouettes.",
 "Concept & game designUn jeu qui accompagne sans gêner : la boucle se nourrit de ce qu'on fait déjà sur le PC.": "<b>Concept &amp; game design<\/b>A game that keeps you company without getting in the way: the loop feeds on what you already do on your PC.",
-"Personnage & narrationLumi, ses répliques selon la situation, son tuto glissé dans ses bulles, et une fin à choix.": "<b>Character &amp; narrative<\/b>Lumi, her lines for every situation, a tutorial slipped into her speech bubbles, and a choice-based ending.",
+"Personnage & narrationLumi, ses répliques selon la situation, son tuto glissé dans ses bulles et une fin à choix.": "<b>Character &amp; narrative<\/b>Lumi, her lines for every situation, a tutorial slipped into her speech bubbles, and a choice-based ending.",
 "Game feelPhysique des pièces, secousses, aura de flammes quand on tape vite, retours sonores.": "<b>Game feel<\/b>Coin physics, shakes, a flame aura when you type fast, sound feedback.",
 "Level design et system design d'abord, avec les outils de mes projets : Unity, Ren'Py et Excel.": "Level design and system design first, with the tools from my projects: Unity, Ren'Py and Excel.",
-"Langues": "Languages",
 "Natif": "Native",
 "Playtests et itération": "Playtesting and iteration",
 "Visual Scripting, Cinemachine et DOTween": "Visual Scripting, Cinemachine and DOTween",
 "Git, Trello et Figma": "Git, Trello and Figma",
 "Ren'Py et Lucidchart": "Ren'Py and Lucidchart",
 "Notions de C# (lecture de code)": "Basic C# (reading code)",
-"Outils": "Tools",
 "Unity : prototypage, blockouts et intégration d'UI": "Unity: prototyping, blockouts and UI integration",
 "Python, HTML, CSS et SQL": "Python, HTML, CSS and SQL",
 "Photoshop, After Effects et CapCut": "Photoshop, After Effects and CapCut",
-"FrançaisMAX": "French<b>MAX</b>",
-"Anglais4": "English<b>4</b>",
-"Portugais4": "Portuguese<b>4</b>",
-"Espagnol3": "Spanish<b>3</b>",
-"Japonais2": "Japanese<b>2</b>",
+"FrançaisMAX": "French<b>MAX<\/b>",
+"Anglais4": "English<b>4<\/b>",
+"Portugais4": "Portuguese<b>4<\/b>",
+"Espagnol3": "Spanish<b>3<\/b>",
+"Japonais2": "Japanese<b>2<\/b>",
 "Courant (C1)": "Fluent (C1)",
 "Intermédiaire (B1)": "Intermediate (B1)",
 "Élémentaire (A2)": "Elementary (A2)",
@@ -2453,7 +2599,6 @@ footer .tyt span { color: var(--red); }
 "A2": "A2",
 "Portugais": "Portuguese",
 "geasson.itch.io": "geasson.itch.io",
-"Français natif, anglais C1, portugais C1, espagnol B1, japonais A2": "French native, English C1, Portuguese C1, Spanish B1, Japanese A2",
 "Game feel": "Game feel",
 "System design": "System design",
 "Narration": "Narrative",
@@ -2489,7 +2634,7 @@ footer .tyt span { color: var(--red); }
 "Caressez-le !": "Pet him!",
 "Cosmos": "Cosmos",
 "Chat de soutien moral": "Moral support cat",
-"Étudiant en Game Design à ISART Digital après une première année de licence d'informatique à Sorbonne Université. Je me spécialise en Level Design, System Design et Game Feel avec une attention particulière à la lisibilité, au confort de jeu et à la précision des contrôles. En octobre 2026 j'ai été bénévole sur le stand Windblown de Motion Twin à la Paris Games Week puis j'ai remis au studio mes notes de playtest. En ce moment je travaille en équipe sur Screeew It !, un brawler où l'on visse et dévisse les vis des ennemis. J'y fais le game design, le level design, le game feel et la programmation en Visual Scripting.": "Game Design student at ISART Digital, after a first year of computer science at Sorbonne Université. I specialize in <b>Level Design<\/b>, <b>System Design<\/b> and <b>Game Feel<\/b>, with close attention to readability, player comfort and precise controls. In October 2026 I volunteered on Motion Twin's Windblown booth at Paris Games Week, then sent the studio my playtest notes. Right now I'm working in a team on <b>Screeew It!<\/b>, a brawler where you screw and unscrew your enemies' screws. I handle the game design, level design, game feel and Visual Scripting programming.",
+"Étudiant en Game Design à ISART Digital après une première année de licence d'informatique à Sorbonne Université. Je me spécialise en Level Design, System Design et Game Feel avec une attention particulière à la lisibilité, au confort de jeu et à la précision des contrôles. En octobre 2026 j'ai été bénévole sur le stand Windblown de Motion Twin à la Paris Games Week puis j'ai remis au studio mes notes de playtest. Mon dernier projet en équipe est Screeew it, un brawler où l'on visse et dévisse les vis des ennemis. J'y ai fait du game design, du level design, du game feel et de la programmation en Visual Scripting.": "Game Design student at ISART Digital, after a first year of computer science at Sorbonne Université. I specialize in <b>Level Design<\/b>, <b>System Design<\/b> and <b>Game Feel<\/b>, with close attention to readability, player comfort and precise controls. In October 2026 I volunteered on Motion Twin's Windblown booth at Paris Games Week, then sent the studio my playtest notes. My latest team project is <b>Screeew it<\/b>, a brawler where you screw and unscrew your enemies' screws. I worked on game design, level design, game feel and Visual Scripting programming.",
 "Sorbonne UniversitéL1 informatique": "Sorbonne Université<small>1st year, computer science<\/small>",
 "ISART DigitalGame Design, en cours": "ISART Digital<small>Game Design, ongoing<\/small>",
 "Ma passion": "My <span>passion<\/span>",
@@ -2589,15 +2734,14 @@ footer .tyt span { color: var(--red); }
 "Temple japonais illuminé la nuit": "A Japanese temple lit up at night",
 "Processeur et composants de PC": "A processor and PC components",
 "Avis aux studios": "Calling all studios",
-"Level design, process et captures": "Level design, process and screenshots",
 "Règles, classes, process et captures": "Rules, classes, process and screenshots",
 "Mon rôle, le process et les captures": "My role, process and screenshots",
-"Une bande de pigeons embarque tes pièces, à quatre pour le diamant, et parfois c'est toute une armada. Tape-les avant qu'ils ne sortent de l'écran… et méfie-toi : ce ne sont pas les seuls voleurs.": "A gang of pigeons makes off with your coins, four of them for the diamond, and sometimes it's a whole armada. Click them before they leave the screen… and watch out: they're not the only thieves.",
+"Une bande de pigeons embarque tes pièces, à quatre pour le diamant et parfois c'est toute une armada. Tape-les avant qu'ils ne sortent de l'écran… et méfie-toi : ce ne sont pas les seuls voleurs.": "A gang of pigeons makes off with your coins, four of them for the diamond, and sometimes it's a whole armada. Click them before they leave the screen… and watch out: they're not the only thieves.",
 "Pluie d'or, coup de vent, séisme, orage, neige, étoiles filantes, arc-en-ciel… et un marchand ambulant qui passe avec ses promos. Lumi réagit à chacun.": "Golden rain, gusts of wind, earthquakes, storms, snow, shooting stars, rainbows… and a traveling merchant passing by with his deals. Lumi reacts to every one of them.",
-"AttraperLe rubis ailé à la souris, la météorite à fracasser contre un bord de l'écran, les pigeons voleurs à taper avant qu'ils n'emportent le butin, et les fourmis à écraser avant qu'elles n'emportent le bocal tout entier.": "<b>Catch<\/b>The winged ruby with the mouse, the meteorite by smashing it against the edge of the screen, the thief pigeons by clicking them before they get away with the loot, and the ants by squashing them before they carry off the whole jar.",
-"LumiElle ramasse les pièces tombées, réagit à chaque événement (elle patine sur la neige, s'accroche au bocal quand on le lui vole), dit bonjour le matin, fait la sieste quand on ne tape plus, et s'assoit sur le bocal si on l'y pose.": "<b>Lumi<\/b>She picks up fallen coins, reacts to every event (she skates on the snow, clings to the jar when it gets stolen), says good morning, naps when you stop typing, and sits on the jar if you put her there.",
+"AttraperLe rubis ailé à la souris, la météorite à fracasser contre un bord de l'écran, les pigeons voleurs à taper avant qu'ils n'emportent le butin et les fourmis à écraser avant qu'elles n'emportent le bocal tout entier.": "<b>Catch<\/b>The winged ruby with the mouse, the meteorite by smashing it against the edge of the screen, the thief pigeons by clicking them before they get away with the loot, and the ants by squashing them before they carry off the whole jar.",
+"LumiElle ramasse les pièces tombées, réagit à chaque événement (elle patine sur la neige, s'accroche au bocal quand on le lui vole), dit bonjour le matin, fait la sieste quand on ne tape plus et s'assoit sur le bocal si on l'y pose.": "<b>Lumi<\/b>She picks up fallen coins, reacts to every event (she skates on the snow, clings to the jar when it gets stolen), says good morning, naps when you stop typing, and sits on the jar if you put her there.",
 "4 couronnes": "4 crowns",
-"On fond le trésor pour monter de palier : bronze, argent, or, puis la couronne cosmique, et chaque palier fait tomber plus de pièces à chaque frappe. Jusqu'au trou noir et au choix final : libérer Lumi ou rester avec elle.": "You melt the treasure down to rank up: bronze, silver, gold, then the cosmic crown, and each rank makes more coins fall with every keystroke. All the way to the black hole and the final choice: free Lumi or stay with her.",
+"On fond le trésor pour monter de palier : bronze, argent, or, puis la couronne cosmique et chaque palier fait tomber plus de pièces à chaque frappe. Jusqu'au trou noir et au choix final : libérer Lumi ou rester avec elle.": "You melt the treasure down to rank up: bronze, silver, gold, then the cosmic crown, and each rank makes more coins fall with every keystroke. All the way to the black hole and the final choice: free Lumi or stay with her.",
 "Collection. Trouvailles rares, records de la partie (frappes, animaux repoussés, prestige…) et les 36 succès, chacun avec son icône en pixel art. Les secrets restent cachés jusqu'à ce qu'on les trouve.": "<b>Collection.<\/b> Rare finds, save records (keystrokes, critters fought off, prestige…) and the 36 achievements, each with its own pixel-art icon. Secret ones stay hidden until you find them.",
 "Onglet Collection : les succès, chacun avec son icône en pixel art, débloqués ou encore grisés": "Collection tab (in French): the achievements, each with its pixel-art icon, unlocked or still grayed out",
 "Règles, systèmes, captures et mon rôle": "Rules, systems, screenshots and my role",
@@ -2605,16 +2749,36 @@ footer .tyt span { color: var(--red); }
 "Des fourmis emportent le bocal sous les yeux de Lumi": "Ants carry the jar away right under Lumi's nose",
 "Pendant l'orage, Lumi se prend la foudre": "During the storm, Lumi gets struck by lightning",
 "Un séisme fait sauter les pièces hors du seau": "An earthquake shakes the coins out of the bucket",
-"Le prestige or : une couronne, et plus de pièces à chaque frappe": "Gold prestige: a crown, and more coins with every keystroke",
+"Le prestige or : une couronne et plus de pièces à chaque frappe": "Gold prestige: a crown, and more coins with every keystroke",
 "Économie & progressionPrix, paliers et prestige réglés avec un modèle qui simule le temps de jeu jusqu'à la fin, pour qu'il y ait toujours un prochain objectif en vue.": "<b>Economy &amp; progression<\/b>Prices, tiers and prestige tuned with a model that simulates playtime all the way to the ending, so there's always a next goal in sight.",
 "Le marchand ambulant ouvre sa boutique à côté du coffre mimic": "The traveling merchant opens his shop next to the mimic chest",
-"Lumi’s Jar est un idle game qui vit au-dessus de la barre des tâches : chaque frappe et chaque clic faits sur le PC font tomber une pièce dans le bocal de Lumi, une petite voyageuse tombée loin de chez elle. On encaisse, on débloque quinze contenants aux pouvoirs différents, on défend son butin contre les voleurs, et le prestige mène jusqu'au trou noir et à un choix final. Le défi de design : un jeu qui accompagne la journée sans jamais gêner.": "Lumi’s Jar is an idle game that lives above the taskbar: every keystroke and click on the PC drops a coin into the jar of Lumi, a little traveler who fell far from home. You cash in, unlock fifteen containers with different powers, defend your loot from thieves, and prestige all the way to the black hole and a final choice. The design challenge: a game that keeps you company all day without ever getting in the way.",
+"Lumi’s Jar est un idle game qui vit au-dessus de la barre des tâches : chaque frappe et chaque clic faits sur le PC font tomber une pièce dans le bocal de Lumi, une petite voyageuse tombée loin de chez elle. On encaisse, on débloque quinze contenants aux pouvoirs différents, on défend son butin contre les voleurs et le prestige mène jusqu'au trou noir et à un choix final. Le défi de design : un jeu qui accompagne la journée sans jamais gêner.": "Lumi’s Jar is an idle game that lives above the taskbar: every keystroke and click on the PC drops a coin into the jar of Lumi, a little traveler who fell far from home. You cash in, unlock fifteen containers with different powers, defend your loot from thieves, and prestige all the way to the black hole and a final choice. The design challenge: a game that keeps you company all day without ever getting in the way.",
 "Équilibrage et tableurs (Excel)": "Balancing and spreadsheets (Excel)",
 "Espagnol": "Spanish",
-"Intermédiaire (B1)": "Intermediate (B1)",
 "Japonais": "Japanese",
-"Élémentaire (A2)": "Elementary (A2)"
-}</script>
+"Une gâchette visse, l'autre dévisse. Visser un ennemi lui fait des dégâts. Le dévisser lui arrache sa vis, qui devient l'arme du joueur : une vis longue porte plus loin et une vis épaisse frappe plus fort.": "One trigger screws, the other unscrews. Screwing an enemy deals damage. Unscrewing it rips out its screw, which becomes the player's weapon: a long screw reaches further and a thick one hits harder.",
+"Game Designer, Level Designer, game feel et Visual Scripting": "Game Designer, Level Designer, game feel and Visual Scripting",
+"5 game designers et 2 sound designers": "5 game designers and 2 sound designers",
+"Équipe : Tiago Del Nery-Fontaine, Nils Cruse, Thomas Dassonville, Pénélope Maréchal et Léonard Tranchant. Sons et musiques : Flavie Krantz et Gabriel Tremolu.": "Team: Tiago Del Nery-Fontaine, Nils Cruse, Thomas Dassonville, Pénélope Maréchal and Léonard Tranchant. Sound and music: Flavie Krantz and Gabriel Tremolu.",
+"Mécaniques des visGame design et code du vissage et du dévissage. La vis arrachée change la portée et les dégâts selon sa taille, se replante et déclenche les critiques.": "<b>Screw mechanics<\/b>Designed and coded screwing and unscrewing. A stolen screw changes reach and damage depending on its size, can be replanted and triggers critical hits.",
+"Captures, règles, ennemis et mon rôle": "Screenshots, rules, enemies and my role",
+"ButAtteindre la Vis Monde et la revisser.": "<b>Goal<\/b>Reach the World Screw and tighten it.",
+"VisserGâchette droite, sur les vis orange. L'ennemi prend des dégâts en continu.": "<b>Screw<\/b>Right trigger, on orange screws. The enemy takes continuous damage.",
+"DévisserGâchette gauche, sur les vis bleues. La vis arrachée sert d'arme pendant cinq coups.": "<b>Unscrew<\/b>Left trigger, on blue screws. The stolen screw is a weapon for five hits.",
+"ReplanterPlantée sur une autre vis, la vis volée fait un coup critique.": "<b>Replant<\/b>Planted on top of another screw, a stolen screw lands a critical hit.",
+"PlateformesLa même action monte des chemins et fait tourner le décor.": "<b>Platforming<\/b>The same action builds paths and rotates the level.",
+"Le joueur visse et un chemin de guimauves se monte au-dessus du parquet": "The player turns a screw and a marshmallow path builds itself above the wooden floor",
+"Visser pour avancer. Une seule vis à tourner et le chemin de guimauves se monte sous les yeux du joueur.": "<b>Screw to move forward.<\/b> One screw to turn and the marshmallow path builds itself in front of the player.",
+"Le PopCorn au repos": "The PopCorn idling",
+"Le Robot au repos": "The Robot idling",
+"La Boule au repos": "The Ball idling",
+"Le Protecteur au repos": "The Protector idling",
+"Logo de Screeew it": "Screeew it logo",
+"Mon CV": "My CV <span class=\"arr out\"><\/span>",
+"Télécharger sur itch.io": "Download on itch.io <span class=\"arr out\"><\/span>",
+"Captures, mon rôle, level design et process": "Screenshots, my role, level design and process"
+}
+</script>
 <script>
 (function () {
   // Ransom-note letters: deterministic mix of faces, colours and tilt per letter.
@@ -2793,7 +2957,7 @@ footer .tyt span { color: var(--red); }
     } else {
       h = document.createElement('span');
       h.className = 'purr-heart';
-      h.textContent = '♥';
+      h.textContent = '♥\uFE0E';
     }
     h.style.left = (lastPt.x - r.left) + 'px';
     h.style.top = (lastPt.y - r.top) + 'px';
@@ -2868,7 +3032,7 @@ footer .tyt span { color: var(--red); }
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'play';
-      function label() { btn.innerHTML = '<span>▶ ' + scr.getAttribute('data-video-label') + '</span>'; }
+      function label() { btn.innerHTML = '<span><i class="tri"></i>' + scr.getAttribute('data-video-label') + '</span>'; }
       label();
       langHooks.push(label);
       scr.appendChild(btn);
@@ -2891,7 +3055,7 @@ footer .tyt span { color: var(--red); }
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'play';
-      function label() { btn.innerHTML = '<span>▶ ' + scr.getAttribute('data-video-label') + '</span>'; }
+      function label() { btn.innerHTML = '<span><i class="tri"></i>' + scr.getAttribute('data-video-label') + '</span>'; }
       label();
       langHooks.push(label);
       scr.appendChild(btn);
