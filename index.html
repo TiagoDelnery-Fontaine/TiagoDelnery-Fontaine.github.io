@@ -3107,6 +3107,28 @@ footer .tyt span { color: var(--red); }
     });
   }
 
+  // An image that fails to load (network hiccup) is asked again, three times at most, instead of
+  // leaving a hole. Capture phase: load errors do not bubble. Covers the copies made by the peeks
+  function retryImage(img) {
+    var src = img.getAttribute('src');
+    if (!src || !/^assets\//.test(src)) return;
+    var name = src.split('?')[0];
+    var n = img._retryName === name ? img._retries : 0;
+    if (n >= 3) return;
+    img._retryName = name;
+    img._retries = n + 1;
+    setTimeout(function () {
+      // the language switch may have changed the image meanwhile
+      if (img.getAttribute('src') === src) img.src = name + '?essai=' + (n + 1);
+    }, 800 * Math.pow(3, n));
+  }
+  document.addEventListener('error', function (e) {
+    if (e.target instanceof HTMLImageElement) retryImage(e.target);
+  }, true);
+  document.querySelectorAll('img').forEach(function (img) {
+    if (img.complete && !img.naturalWidth) retryImage(img);
+  });
+
   // Project detail: folded by default, opened by its button or by clicking the project
   function setMore(btn, open) {
     var panel = document.getElementById(btn.getAttribute('aria-controls'));
