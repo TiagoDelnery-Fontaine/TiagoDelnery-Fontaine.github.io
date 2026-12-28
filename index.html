@@ -1465,6 +1465,30 @@ footer .tyt span { color: var(--red); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* a game that runs in the browser: the big "play" plate fills the empty space on the right of the title */
+.dossier-head--jeu { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: clamp(20px, 3.5vw, 40px); row-gap: 14px; align-items: end; }
+.dossier-head--jeu .links { grid-column: 1; }
+.jouer { position: relative; grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: center; display: flex; align-items: center; color: var(--paper); text-decoration: none; transition: transform .16s ease; }
+.jouer img { position: relative; z-index: 1; width: 236px; height: auto; margin-right: -26px; transform: rotate(-4deg); filter: drop-shadow(4px 5px 0 rgba(12,11,11,.85)); transition: transform .18s ease; }
+.jouer .plaque { position: relative; isolation: isolate; display: flex; align-items: center; padding: 1.15rem 2.4rem 1.25rem 3.1rem; }
+.jouer .plaque::before, .jouer .plaque::after { content: ""; position: absolute; inset: 0; z-index: -1; clip-path: polygon(0 9%, 100% 0, 95.5% 100%, 3.5% 91%); }
+.jouer .plaque::before { background: var(--ink); transform: translate(9px, 9px); }
+.jouer .plaque::after { background: linear-gradient(105deg, transparent 42%, rgba(255,255,255,.42) 50%, transparent 58%) no-repeat 180% 0 / 220% 100%, var(--red); animation: jouer-reflet 5s ease-in-out infinite; }
+@keyframes jouer-reflet { 0%, 72% { background-position: 180% 0, 0 0; } 92%, 100% { background-position: -80% 0, 0 0; } }
+.jouer b { display: flex; align-items: center; font-family: var(--display); font-weight: 400; font-size: 4rem; line-height: 1; letter-spacing: .02em; text-transform: uppercase; }
+.jouer .tri { width: .5em; height: .6em; margin-right: .26em; }
+.jouer:hover, .jouer:focus-visible { transform: scale(1.05) rotate(-1.5deg); }
+.jouer:hover img, .jouer:focus-visible img { transform: rotate(-8deg) scale(1.06); }
+.jouer:active { transform: scale(.97); }
+@media (max-width: 1180px) { .jouer img { width: 176px; margin-right: -20px; } .jouer .plaque { padding: 1rem 1.8rem 1.1rem 2.4rem; } .jouer b { font-size: 3rem; } }
+@media (max-width: 900px) {
+  .dossier-head--jeu { grid-template-columns: minmax(0, 1fr); }
+  .jouer { grid-column: 1; grid-row: auto; justify-self: start; margin: 8px 0 12px; }
+  .dossier-head--jeu .links { order: 2; }
+}
+@media (max-width: 480px) { .jouer img { width: 142px; margin-right: -14px; } .jouer .plaque { padding: .85rem 1.5rem .95rem 1.8rem; } .jouer b { font-size: 2.4rem; } }
+@media (prefers-reduced-motion: reduce) { .jouer .plaque::after { animation: none; } }
 </style>
 </head>
 <body>
@@ -1924,16 +1948,19 @@ footer .tyt span { color: var(--red); }
 
     <!-- AMY -->
     <article class="dossier flip" id="amy">
-      <div class="dossier-head">
+      <div class="dossier-head dossier-head--jeu">
         <div>
           <span class="genre">Un visual novel pour l'association e-Enfance</span>
           <h3>Amy</h3>
         </div>
         <div class="links">
-          <a class="btn btn--red" href="https://geasson.itch.io/amy" target="_blank" rel="noopener">Jouer sur itch.io <span class="arr out"></span></a>
           <a class="btn btn--ink" href="https://www.youtube.com/watch?v=oFh-7Gy174w" data-href-en="https://www.youtube.com/watch?v=kYdvc1N5CpA" target="_blank" rel="noopener">Trailer <span class="arr">▸</span></a>
           <a class="btn btn--ink" href="https://www.youtube.com/watch?v=SM9Xz37IjlA" target="_blank" rel="noopener">Walkthrough <span class="arr">▸</span></a>
         </div>
+        <a class="jouer" href="https://geasson.itch.io/amy" target="_blank" rel="noopener">
+          <img src="assets/amy-sticker.webp" alt="Amy">
+          <span class="plaque"><b><span class="tri" aria-hidden="true"></span>Jouer</b></span>
+        </a>
       </div>
       <div class="dossier-grid">
         <div class="media">
@@ -2803,7 +2830,7 @@ footer .tyt span { color: var(--red); }
 "Logo de Screeew it": "Screeew it logo",
 "Mon CV": "My CV <span class=\"arr out\"><\/span>",
 "Télécharger sur itch.io": "Download on itch.io <span class=\"arr out\"><\/span>",
-"Jouer sur itch.io": "Play on itch.io <span class=\"arr out\"><\/span>",
+"Jouer": "<span class=\"tri\" aria-hidden=\"true\"><\/span>Play",
 "Captures, mon rôle, level design et process": "Screenshots, my role, level design and process",
 "Contenu": "Content",
 "7 biomes, 12 ennemis et un boss": "7 biomes, 12 enemies and a boss",
