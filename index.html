@@ -1488,7 +1488,17 @@ footer .tyt span { color: var(--red); }
   .dossier-head--jeu .links { order: 2; }
 }
 @media (max-width: 480px) { .jouer img { width: 142px; margin-right: -14px; } .jouer .plaque { padding: .85rem 1.5rem .95rem 1.8rem; } .jouer b { font-size: 2.4rem; } }
+/* Télécharger : même bouton que Jouer, mot plus long donc plus petit */
+.jouer--tel .plaque { padding: 1.25rem 1.7rem 1.35rem 2.5rem; white-space: nowrap; }
+.jouer--tel b { font-size: 2.2rem; }
+.jouer--push img { width: 190px; margin-right: -22px; }
+.jouer--lumi img { width: 220px; margin-right: -14px; }
+@media (max-width: 1180px) { .jouer--tel .plaque { padding: 1rem 1.3rem 1.1rem 1.9rem; } .jouer--tel b { font-size: 1.8rem; } .jouer--push img { width: 142px; } .jouer--lumi img { width: 168px; } }
+@media (max-width: 480px) { .jouer--tel .plaque { padding: .85rem 1.1rem .95rem 1.5rem; } .jouer--tel b { font-size: 1.6rem; } .jouer--push img { width: 116px; margin-right: -14px; } .jouer--lumi img { width: 136px; margin-right: -10px; } }
 @media (prefers-reduced-motion: reduce) { .jouer .plaque::after { animation: none; } }
+.btn--itch { margin-left: auto; align-self: center; }
+.btn--itch:hover, .btn--itch:focus-visible { background: var(--ink); color: var(--paper); }
+@media (max-width: 1100px) { .btn--itch { margin-left: 0; } }
 </style>
 </head>
 <body>
@@ -1566,6 +1576,7 @@ footer .tyt span { color: var(--red); }
         <h2>Projets</h2>
       </div>
       <p>Cinq projets réalisés en 2026 : un brawler au pays des jouets, un puzzle platformer, un party game à un bouton, un visual novel d'enquête et un petit jeu qui vit sur le bureau.</p>
+      <a class="btn btn--itch" href="https://geasson.itch.io/" target="_blank" rel="noopener">Tous mes jeux sur itch.io <span class="arr out"></span></a>
     </div>
 
     <div class="targets">
@@ -1707,16 +1718,19 @@ footer .tyt span { color: var(--red); }
 
     <!-- PUSH PUSH -->
     <article class="dossier flip" id="push-push">
-      <div class="dossier-head">
+      <div class="dossier-head dossier-head--jeu">
         <div>
           <span class="genre">Un puzzle platformer en 2,5D</span>
           <h3>Push Push</h3>
         </div>
         <div class="links">
-          <a class="btn btn--red" href="https://alexandrinfr.itch.io/push-push" target="_blank" rel="noopener">Télécharger sur itch.io <span class="arr out"></span></a>
           <a class="btn btn--ink" href="https://www.youtube.com/watch?v=WdsLGsdeSPQ" target="_blank" rel="noopener">Trailer <span class="arr">▸</span></a>
           <a class="btn btn--ink" href="https://www.youtube.com/watch?v=9Av32mUv_PY" target="_blank" rel="noopener">Walkthrough <span class="arr">▸</span></a>
         </div>
+        <a class="jouer jouer--tel jouer--push" href="https://alexandrinfr.itch.io/push-push" target="_blank" rel="noopener">
+          <img src="assets/push-sticker.webp" alt="Push Push">
+          <span class="plaque"><b>Télécharger</b></span>
+        </a>
       </div>
       <div class="dossier-grid">
         <div class="media">
@@ -2042,15 +2056,18 @@ footer .tyt span { color: var(--red); }
 
     <!-- LUMI'S JAR -->
     <article class="dossier" id="lumis-jar">
-      <div class="dossier-head">
+      <div class="dossier-head dossier-head--jeu">
         <div>
           <span class="genre">Un idle game qui vit sur le bureau</span>
           <h3>Lumi’s Jar</h3>
         </div>
         <div class="links">
-          <a class="btn btn--red" href="https://geasson.itch.io/lumis-jar" target="_blank" rel="noopener">Télécharger sur itch.io <span class="arr out"></span></a>
           <a class="btn btn--ink" href="https://www.youtube.com/watch?v=iRGLOWjkYBc" data-href-en="https://www.youtube.com/watch?v=jtP4kwa2fnY" target="_blank" rel="noopener">Trailer <span class="arr">▸</span></a>
         </div>
+        <a class="jouer jouer--tel jouer--lumi" href="https://geasson.itch.io/lumis-jar" target="_blank" rel="noopener">
+          <img src="assets/lumi-sticker.webp" alt="Lumi’s Jar">
+          <span class="plaque"><b>Télécharger</b></span>
+        </a>
       </div>
       <div class="dossier-grid">
         <div class="media">
@@ -2838,7 +2855,8 @@ footer .tyt span { color: var(--red); }
 "Le Protecteur au repos": "The Protector idling",
 "Logo de Screeew it": "Screeew it logo",
 "Mon CV": "My CV <span class=\"arr out\"><\/span>",
-"Télécharger sur itch.io": "Download on itch.io <span class=\"arr out\"><\/span>",
+"Télécharger": "Download",
+"Tous mes jeux sur itch.io": "All my games on itch.io <span class=\"arr out\"><\/span>",
 "Jouer": "<span class=\"tri\" aria-hidden=\"true\"><\/span>Play",
 "Captures, mon rôle, level design et process": "Screenshots, my role, level design and process",
 "Contenu": "Content",
